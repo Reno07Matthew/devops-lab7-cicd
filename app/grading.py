@@ -1,7 +1,7 @@
 """Business logic for the Student Grade API (kept free of Flask so it is easy to unit test)."""
 
 GRADE_SCALE = [
-    (95, "O"),
+    (90, "O"),
     (80, "A+"),
     (70, "A"),
     (60, "B+"),
