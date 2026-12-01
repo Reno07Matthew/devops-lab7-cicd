@@ -1,0 +1,24 @@
+# Runs Jenkins on your laptop.  Start with:  docker compose up -d --build   (from this folder)
+services:
+  jenkins:
+    build: .
+    image: lab7-jenkins:latest
+    container_name: jenkins
+    # root is used so Jenkins can talk to the Docker Desktop socket without permission errors (lab use only)
+    user: root
+    ports:
+      - "8080:8080"     # Jenkins web UI  -> http://localhost:8080
+      - "50000:50000"   # inbound agents
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - cicd-net
+    restart: unless-stopped
+
+networks:
+  cicd-net:
+    name: cicd-net      # the pipeline also attaches the app containers to this network
+
+volumes:
+  jenkins_home:
